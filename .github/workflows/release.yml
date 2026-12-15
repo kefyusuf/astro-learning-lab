@@ -1,23 +1,29 @@
 name: Release
 
 # release-please turns Conventional Commits into a versioned release
-# with a maintained CHANGELOG.md. Merging its release PR bumps the
-# version and publishes the GitHub release.
+# with a maintained CHANGELOG.md. This push run only creates/updates
+# the release PR; nothing is published until a maintainer merges that
+# PR, and branch protection requires green CI on it. That human merge
+# is the qualification gate for a release (see docs/deployment/).
 
 on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pull-requests: write
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Write permissions are scoped to this job only, never workflow-wide.
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           release-type: node
           # The repo ships an app, not a library: keep versions in
