@@ -65,11 +65,7 @@ const fieldErrors = isInputError(result?.error)
       )
     }
 
-    <!-- data-astro-reload: submit as a full-page POST (the classic
-         Actions flow this page teaches), not via ClientRouter's
-         fetch-swap. Form-post swaps render action error state
-         inconsistently across engines (observed on WebKit/Linux). -->
-    <form method="POST" action={actions.feedback} data-astro-reload novalidate>
+    <form method="POST" action={actions.feedback} novalidate>
       <div class="field">
         <label for="name">Name (optional)</label>
         <input

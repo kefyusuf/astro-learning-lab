@@ -40,6 +40,16 @@ export default defineConfig({
         access: "secret",
         optional: true,
       }),
+      // Per-IP fixed-window limit for POSTs (src/middleware.ts).
+      // Production default 10/min; the Playwright webServer raises it
+      // because the suite simulates many clients from one localhost
+      // IP across three browser projects (plus retries).
+      RATE_LIMIT_MAX: envField.number({
+        context: "server",
+        access: "public",
+        optional: true,
+        default: 10,
+      }),
     },
   },
   // Stable in Astro 7: structured JSON logs for machines (CI, log

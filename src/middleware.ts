@@ -1,4 +1,5 @@
 import { defineMiddleware, sequence } from "astro:middleware";
+import { RATE_LIMIT_MAX } from "astro:env/server";
 import { securityHeaders } from "./lib/security-headers";
 import { logRequest } from "./lib/logger";
 import { createRateLimiter } from "./lib/rate-limit";
@@ -40,7 +41,8 @@ const requestContext = defineMiddleware(async (context, next) => {
  */
 const feedbackLimiter = createRateLimiter({
   windowMs: 60_000,
-  max: 10,
+  // Typed env (astro.config schema); guard against zero/negative.
+  max: RATE_LIMIT_MAX > 0 ? RATE_LIMIT_MAX : 10,
 });
 
 const rateLimit = defineMiddleware(async (context, next) => {
