@@ -23,6 +23,10 @@ export default defineConfig({
     // over http (sessions would never persist in that engine).
     env: {
       SITE_URL: "http://localhost:4321",
+      // The suite POSTs as many simulated clients from one localhost
+      // IP across 3 projects (+ retries); the production default of
+      // 10/min would (correctly) rate-limit the tests themselves.
+      RATE_LIMIT_MAX: "1000",
     },
     url: "http://localhost:4321",
     // Never reuse a server we did not start: a stale preview from an
