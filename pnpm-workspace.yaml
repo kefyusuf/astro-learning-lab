@@ -6,3 +6,13 @@ allowBuilds:
 # so pin the patched css-what until upstream moves. Build-verified.
 overrides:
   css-what: ^8.1.0
+  # Dev-only (@lhci/cli tree) advisories with patched releases whose
+  # parent ranges pin old majors. API-compatible for the call sites
+  # involved; verified by the Lighthouse CI job which exercises lhci.
+  # Remaining dev advisories without a safe patch are documented in
+  # docs/architecture/security.md (extract-zip: no patched release;
+  # glob 7 callback API via lhci>chrome-launcher>rimraf; zod 3 via
+  # puppeteer's chromium-bidi).
+  tmp: ^0.2.6
+  basic-ftp: ^6.2.4
+  uuid: ^11.1.1
