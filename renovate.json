@@ -21,6 +21,11 @@
       "groupName": "playwright",
       "matchPackagePatterns": ["playwright"],
       "automerge": true
+    },
+    {
+      "description": "GitHub Actions pins are owned by Dependabot (.github/dependabot.yml) - one bot per ecosystem",
+      "matchManagers": ["github-actions"],
+      "enabled": false
     }
   ],
   "timezone": "Europe/Istanbul",

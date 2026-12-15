@@ -1,15 +1,32 @@
 name: Deploy to Cloudflare Workers
 
-# Deploys only after CI passes, only from main.
+# Deploys only the exact revision that passed CI on main. The push
+# trigger is gone on purpose: a push event cannot know whether CI
+# succeeded, so this workflow listens for CI completion instead and
+# checks out the verified head SHA. Manual dispatch (owner-controlled,
+# requires the confirmation input) exists for recovery/redeploys.
 # Required repository secrets:
 #   CLOUDFLARE_API_TOKEN - Workers deploy permission
 #   CLOUDFLARE_ACCOUNT_ID
+# Required repository variable:
+#   SITE_URL - canonical https origin (no trailing path)
 # Set them under Settings → Secrets and variables → Actions.
 
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Deploy the checked-out revision to production Workers"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-production
@@ -19,16 +36,34 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    environment: production
+    # workflow_run: only after a successful CI run on main.
+    # workflow_dispatch: only with the explicit confirmation input.
+    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.confirm_production) }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
           cache: pnpm
+
+      - name: Preflight (secrets and canonical origin)
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN secret is not configured (Settings → Secrets and variables → Actions)."; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID secret is not configured."; exit 1; }
+          case "$SITE_URL" in
+            https://*) ;;
+            *) echo "::error::vars.SITE_URL must be a canonical https origin; the example.com fallback must never reach production."; exit 1 ;;
+          esac
 
       - run: pnpm install --frozen-lockfile
 

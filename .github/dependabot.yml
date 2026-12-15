@@ -1,0 +1,10 @@
+# Dependabot's lane is GitHub Actions pins only. npm dependencies are
+# owned by Renovate (renovate.json) - one bot per ecosystem keeps the
+# PR traffic and the docs honest about which automation does what.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
