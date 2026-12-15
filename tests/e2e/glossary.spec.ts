@@ -6,13 +6,11 @@ test.describe("glossary (custom content loader)", () => {
     const terms = page.locator(".terms dt");
     expect(await terms.count()).toBeGreaterThanOrEqual(7);
 
-    // Alphabetical order: Island < Partial Hydration < Prerender
-    const firstThree = await terms.allTextContents();
-    expect(firstThree.slice(0, 3)).toEqual([
-      "Island",
-      "Partial Hydration",
-      "Prerender",
-    ]);
+    // Every rendered term appears in alphabetical order (the loader
+    // sorts; assert the property, not a snapshot of the first three,
+    // which drifts as terms are added).
+    const all = await terms.allTextContents();
+    expect(all).toEqual([...all].sort((a, b) => a.localeCompare(b)));
   });
 
   test("see-also links resolve to sibling term anchors", async ({ page }) => {
