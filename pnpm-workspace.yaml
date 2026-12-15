@@ -1,3 +1,8 @@
 allowBuilds:
   esbuild: true
   sharp: true
+# css-what <8.1.0 advisories (GHSA-4x64-245j-54h4 et al.) reach the prod
+# tree via astro > svgo > css-select. No patched svgo release exists yet,
+# so pin the patched css-what until upstream moves. Build-verified.
+overrides:
+  css-what: ^8.1.0
