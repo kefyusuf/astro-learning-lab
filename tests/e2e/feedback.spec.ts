@@ -20,10 +20,15 @@ test.describe("feedback form (Astro Actions)", () => {
 
     // Default Actions flow: the POST response renders the page with the
     // action result (no redirect - PRG via session is a documented
-    // upgrade path, not the default).
+    // upgrade path, not the default). No webhook is configured in the
+    // test/preview environment, so the truthful outcome is demo-mode
+    // validation - the UI must not claim delivery. The configured-
+    // receiver outcomes are covered deterministically in
+    // feedback-delivery.spec.ts (stub fetch, no third-party calls).
     await expect(page.getByRole("status")).toContainText(
-      "Your feedback was received",
+      "Your feedback was validated",
     );
+    await expect(page.getByRole("status")).toContainText("demo mode");
   });
 
   test("an invalid submission re-renders with server-side field errors", async ({

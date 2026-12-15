@@ -26,9 +26,33 @@ const fieldErrors = isInputError(result?.error)
     </p>
 
     {
-      result?.data && (
+      result?.data?.delivery === "delivered" && (
         <div class="banner success" role="status">
-          <p>Thanks! Your feedback was received.</p>
+          <p>Thanks! Your feedback was delivered.</p>
+        </div>
+      )
+    }
+
+    {
+      result?.data?.delivery === "validated_only" && (
+        <div class="banner success" role="status">
+          <p>
+            Thanks! Your feedback was validated. This deployment runs in demo
+            mode (no delivery receiver is configured), so nothing was sent
+            anywhere.
+          </p>
+        </div>
+      )
+    }
+
+    {
+      result?.data?.delivery === "delivery_failed" && (
+        <div class="banner error" role="status">
+          <p>
+            Your feedback passed validation but could not be delivered to the
+            configured receiver. Please try again later - refreshing this page
+            may ask your browser to resubmit the form.
+          </p>
         </div>
       )
     }
