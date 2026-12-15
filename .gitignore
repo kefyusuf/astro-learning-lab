@@ -38,3 +38,5 @@ playwright-report/
 
 # transient stash from scripts/build-pages.mjs
 .pages-stash/
+graft/
+.ignore

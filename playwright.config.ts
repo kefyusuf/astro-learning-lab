@@ -18,7 +18,10 @@ export default defineConfig({
   webServer: {
     command: "pnpm build && pnpm preview",
     url: "http://localhost:4321",
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a server we did not start: a stale preview from an
+    // unrelated checkout would silently qualify the wrong revision.
+    // Stop whatever holds port 4321 before running the suite.
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });
