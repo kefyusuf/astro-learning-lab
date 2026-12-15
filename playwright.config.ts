@@ -17,6 +17,13 @@ export default defineConfig({
   ],
   webServer: {
     command: "pnpm build && pnpm preview",
+    // The preview is served over plain http on localhost, so build it
+    // with an http canonical origin: astro.config then omits the
+    // Secure flag on the session cookie, which WebKit would reject
+    // over http (sessions would never persist in that engine).
+    env: {
+      SITE_URL: "http://localhost:4321",
+    },
     url: "http://localhost:4321",
     // Never reuse a server we did not start: a stale preview from an
     // unrelated checkout would silently qualify the wrong revision.

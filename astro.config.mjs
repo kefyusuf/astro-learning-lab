@@ -11,11 +11,24 @@ import sitemap from "@astrojs/sitemap";
 //   "cloudflare"         → Cloudflare Workers + Static Assets
 const deployTarget = process.env.DEPLOY_TARGET ?? "node";
 
+const siteUrl =
+  process.env.SITE_URL ?? "https://astro-learning-lab.example.com";
+
 // https://astro.build/config
 export default defineConfig({
   // The canonical origin of the site. Required for sitemap, RSS and
   // canonical URLs. Overridable via environment (Phase 13).
-  site: process.env.SITE_URL ?? "https://astro-learning-lab.example.com",
+  site: siteUrl,
+  // Session cookie: `Secure` follows the canonical protocol. Astro's
+  // default in production mode is always-Secure, which WebKit rejects
+  // on plain-http origins (including http://localhost previews), so
+  // sessions silently never persist there. Production targets are
+  // https (Workers / TLS-terminating proxy), where this keeps Secure.
+  session: {
+    cookie: {
+      secure: siteUrl.startsWith("https://"),
+    },
+  },
   integrations: [mdx(), react(), sitemap()],
   // Typed environment schema: variables are validated at build time and
   // imported type-safely from astro:env. Server secrets never enter the
