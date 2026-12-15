@@ -105,6 +105,9 @@ jobs:
         with:
           context: .
           push: false
+          # Load the image into the local Docker daemon so the smoke
+          # job below runs it instead of trying to pull it by name.
+          load: true
           tags: astro-learning-lab:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
