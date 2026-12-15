@@ -24,6 +24,7 @@ test.describe("middleware", () => {
     // keeps the two policies in sync.
     const response = await request.get("/status/");
     const headers = response.headers();
+    expect(headers["strict-transport-security"]).toContain("max-age=");
     expect(headers["x-frame-options"]).toBe("DENY");
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");

@@ -10,9 +10,18 @@
  * live data without paying a JS bundle.
  */
 const now = new Date();
-const uptimeSeconds = Math.round(process.uptime());
-const hours = Math.floor(uptimeSeconds / 3600);
-const minutes = Math.floor((uptimeSeconds % 3600) / 60);
+// Workers isolates expose no process uptime; only claim uptime where
+// the host provides it (see src/pages/status.astro).
+const uptimeSeconds =
+  typeof process !== "undefined" && typeof process.uptime === "function"
+    ? Math.round(process.uptime())
+    : undefined;
+const hours =
+  uptimeSeconds === undefined ? undefined : Math.floor(uptimeSeconds / 3600);
+const minutes =
+  uptimeSeconds === undefined
+    ? undefined
+    : Math.floor((uptimeSeconds % 3600) / 60);
 ---
 
 <p class="live">
@@ -20,7 +29,7 @@ const minutes = Math.floor((uptimeSeconds % 3600) / 60);
   Rendered live by the server at <time datetime={now.toISOString()}>
     {now.toISOString()}
   </time>
-  · server up {hours}h {minutes}m
+  {uptimeSeconds !== undefined && `· server up ${hours}h ${minutes}m`}
 </p>
 
 <style>

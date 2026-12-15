@@ -15,7 +15,7 @@ as code changes.
    removed in a simplification pass; keep new pure logic small and
    reviewed. JS budgets are documented in
    `docs/learning/performance.md`; new islands must register their cost
-   in the [Island Registry](src/content/docs/docs/learning/islands.md).
+   in the [Island Registry](docs/learning/islands.md).
 3. **Conventional Commits** - small, coherent commits; the message
    explains _why_.
 4. **Docs travel with code** - a feature that teaches a concept updates
@@ -29,5 +29,5 @@ pnpm dev            # work
 pnpm format:check && pnpm lint && pnpm check && pnpm build && pnpm test:e2e
 ```
 
-CI must pass before merge. Dependency updates arrive via Renovate -
-Astro majors are reviewed manually on purpose.
+CI must pass before merge. Dependency updates arrive via Renovate (npm) and
+Dependabot (GitHub Actions pins only) - Astro majors are reviewed manually on purpose.

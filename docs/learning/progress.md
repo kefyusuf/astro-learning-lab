@@ -41,3 +41,26 @@ coverage thresholds · Renovate · release-please · Site LIVE at
 - **format / lint / typecheck / build / container** - all green
 - **19 prerendered + 3 on-demand routes + 1 server island**, zero unnecessary client JS (budget-enforced)
 - Full curriculum: `docs/learning/roadmap.md` · concepts: `docs/learning/astro-concepts.md`
+
+## Current verified status (2026-12-15)
+
+> The table and "Final state" above are the historical record of the
+> original pass; they are preserved as-is. The current truth is:
+>
+> - **Verification baseline restored (#3):** `pnpm test:e2e` exists,
+>   CI installs the full declared Chromium/Firefox/WebKit matrix, the
+>   Playwright webServer never reuses a foreign server, and the unused
+>   `vitest` dependency was removed. Production `pnpm audit` is clean;
+>   remaining dev-only advisories are tracked in
+>   `docs/architecture/security.md`.
+> - **Delivery gated (#4):** Workers deploys run only for the exact
+>   main SHA that passed CI; release publication still requires a
+>   maintainer merging the release-please PR with green CI. See
+>   `docs/deployment/release.md` for the contract and rollback steps.
+> - **Feedback semantics (#5):** demo validation, delivery, and
+>   delivery failure are distinct user-visible outcomes.
+> - **Budgets:** Lighthouse CI category/byte gates remain enforced.
+>   The former vitest JS-budget and coverage gates are historical
+>   review targets, not current CI gates.
+> - **Doc links:** relative Markdown links are checked in CI
+>   (`pnpm docs:check`).

@@ -18,5 +18,5 @@ and impact assessment. You will receive an initial response within 7 days.
 ## Scope notes
 
 This is a learning project, but the review bar is real:
-`src/content/docs/docs/architecture/security.md` records implemented controls, platform
+`docs/architecture/security.md` records implemented controls, platform
 delegations and deferred items with their triggers.
