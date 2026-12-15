@@ -9,7 +9,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 export const prerender = false;
 
 const now = new Date();
-const uptimeSeconds = Math.round(process.uptime());
+// Runtime metrics are target-specific: Node exposes process.uptime/
+// version, a Workers isolate does not expose meaningful equivalents.
+// Report what the host actually provides instead of assuming Node
+// semantics everywhere (ADR-004: two adapter targets, one codebase).
+const nodeProcess =
+  typeof process !== "undefined" && typeof process.uptime === "function"
+    ? process
+    : undefined;
+const uptimeSeconds = nodeProcess
+  ? Math.round(nodeProcess.uptime())
+  : undefined;
+const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "";
+const runtimeLabel = /Cloudflare-Workers/.test(userAgent)
+  ? `Cloudflare Workers isolate (Node compat${nodeProcess?.version ? ` ${nodeProcess.version}` : ""})`
+  : nodeProcess?.version
+    ? `Node ${nodeProcess.version}`
+    : "Edge runtime (process metrics not exposed)";
 const formatUptime = (seconds: number) => {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
@@ -44,11 +60,17 @@ await Astro.session?.set("visits", visits);
       </div>
       <div>
         <dt>Server uptime</dt>
-        <dd>{formatUptime(uptimeSeconds)}</dd>
+        <dd>
+          {
+            uptimeSeconds === undefined
+              ? "n/a on this runtime"
+              : formatUptime(uptimeSeconds)
+          }
+        </dd>
       </div>
       <div>
         <dt>Runtime</dt>
-        <dd>Node {process.version}</dd>
+        <dd>{runtimeLabel}</dd>
       </div>
       <div>
         <dt>Rendering mode</dt>

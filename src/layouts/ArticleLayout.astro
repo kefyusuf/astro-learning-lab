@@ -63,6 +63,7 @@ const ogCoverURL = ogCoverSrc
   updatedTime={updatedDate}
 >
   <script
+    is:inline
     type="application/ld+json"
     set:html={serializeJsonLd(jsonLd)}
     slot="head"

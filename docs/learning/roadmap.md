@@ -26,7 +26,7 @@
 | 18  | **Error handling**                 | 404, failed fetch, malformed content, server errors, invalid forms - observable, not swallowed                                                                                                                                | -                                                                                    |
 | 19  | **Logging & observability**        | structured logs where server execution exists                                                                                                                                                                                 | **v7 stable `logger` system** (JSON log handlers); Cloudflare Workers observability  |
 | 20  | **Docker**                         | multi-stage build, non-root user, minimal runtime, prod deps only, health check                                                                                                                                               | Node deployment ≠ Workers runtime; both documented, both kept working                |
-| 21  | **CI/CD**                          | GitHub Actions: install → format → lint → typecheck → unit → build → e2e → docker validation                                                                                                                                  | `pnpm --frozen-lockfile`, fail fast                                                  |
+| 21  | **CI/CD**                          | GitHub Actions: install → format → lint → typecheck → build → e2e → docker validation                                                                                                                                         | `pnpm --frozen-lockfile`, fail fast                                                  |
 | 22  | **Cloudflare deployment**          | **Workers + Static Assets** (current recommendation; Pages deprecated for new projects), `@astrojs/cloudflare` adapter, `wrangler.jsonc`, `ASSETS` binding, `nodejs_compat`, `.assetsignore`, preview vs production, rollback | verified against Cloudflare docs 2026-08                                             |
 | 23  | **Production review**              | architecture / testing / security / performance / a11y / SEO / operations audit against Definition of Done                                                                                                                    | -                                                                                    |
 
@@ -40,22 +40,22 @@
 
 ## Phase 24+ - Extension backlog (post-curriculum)
 
-| Topic                                                 | Status                | Why it teaches something new                                                                                                   |
-| ----------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **`astro:env`**                                       | ✅ done               | Typed, validated environment schema; compile-time guarantees for the server/secret boundary                                    |
-| **View Transitions (`ClientRouter`)**                 | ✅ done               | Client-side navigation while staying HTML-first; swap-aware scripts (`astro:after-swap`)                                       |
-| **`astro:assets` `<Image />` + real content images**  | ✅ done               | Build-time image pipeline, responsive srcset, intrinsic dimensions, `og:image`; CF 'compile' service decision                  |
-| **Island component tests** (`@testing-library/react`) | ✅ done               | Hydration units tested in isolation vs whole-page E2E                                                                          |
-| **Lighthouse CI**                                     | ✅ done               | Category gates in CI alongside the JS budget unit tests                                                                        |
-| **Multi-browser E2E** (Firefox/WebKit)                | ✅ done               | Cross-engine behavior; WebKit's Tab-order platform behavior encoded as a documented skip                                       |
-| **Coverage thresholds**                               | ✅ done               | src/lib ≥ 90% enforced; fetch-boundary mocking added                                                                           |
-| **Release automation**                                | ✅ done               | release-please over conventional commits                                                                                       |
-| **Custom content loader**                             | ✅ done               | Loader API end-to-end: async load, store.clear/set, slug-ids, loud validation failures (glossary)                              |
-| **Prefetch strategy**                                 | ✅ done               | hover-prefetch + ClientRouter = near-instant swaps for ~1.6 KB                                                                 |
-| **Sessions API**                                      | ✅ done               | Astro.session visit counter; fs driver locally, auto-provisioned KV on Workers                                                 |
-| **Rate-limit middleware**                             | ✅ done               | Fixed-window limiter (TDD), 429 + Retry-After on feedback POSTs; WAF = platform control                                        |
-| **i18n routing**                                      | ⚠️ done, then removed | The /tr slice taught locale prefixes + hreflang; removed when the site pivoted to a single-locale docs-first shape (Starlight) |
-| **Starlight docs hub (/docs)**                        | ⚠️ done, then removed | Proved the theme works; reverted to keep the repo a plain Astro project                                                        |
+| Topic                                                 | Status                | Why it teaches something new                                                                                                    |
+| ----------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **`astro:env`**                                       | ✅ done               | Typed, validated environment schema; compile-time guarantees for the server/secret boundary                                     |
+| **View Transitions (`ClientRouter`)**                 | ✅ done               | Client-side navigation while staying HTML-first; swap-aware scripts (`astro:after-swap`)                                        |
+| **`astro:assets` `<Image />` + real content images**  | ✅ done               | Build-time image pipeline, responsive srcset, intrinsic dimensions, `og:image`; CF 'compile' service decision                   |
+| **Island component tests** (`@testing-library/react`) | ✅ done (historical)  | Hydration units tested in isolation vs whole-page E2E; superseded by Playwright-only coverage when the vitest layer was removed |
+| **Lighthouse CI**                                     | ✅ done               | Category gates in CI (still enforced); the JS-budget unit tests that accompanied it were removed with the vitest layer          |
+| **Multi-browser E2E** (Firefox/WebKit)                | ✅ done               | Cross-engine behavior; WebKit's Tab-order platform behavior encoded as a documented skip                                        |
+| **Coverage thresholds**                               | ✅ done (historical)  | src/lib ≥ 90% enforced under vitest; no longer an enforced gate — current gates are the Playwright suite + Lighthouse CI        |
+| **Release automation**                                | ✅ done               | release-please over conventional commits                                                                                        |
+| **Custom content loader**                             | ✅ done               | Loader API end-to-end: async load, store.clear/set, slug-ids, loud validation failures (glossary)                               |
+| **Prefetch strategy**                                 | ✅ done               | hover-prefetch + ClientRouter = near-instant swaps for ~1.6 KB                                                                  |
+| **Sessions API**                                      | ✅ done               | Astro.session visit counter; fs driver locally, auto-provisioned KV on Workers                                                  |
+| **Rate-limit middleware**                             | ✅ done               | Fixed-window limiter (TDD), 429 + Retry-After on feedback POSTs; WAF = platform control                                         |
+| **i18n routing**                                      | ⚠️ done, then removed | The /tr slice taught locale prefixes + hreflang; removed when the site pivoted to a single-locale docs-first shape (Starlight)  |
+| **Starlight docs hub (/docs)**                        | ⚠️ done, then removed | Proved the theme works; reverted to keep the repo a plain Astro project                                                         |
 
 Not planned deliberately: Tailwind (vanilla CSS is the styling lesson),
 global state libraries (no demonstrated need), SPA-mode anything.

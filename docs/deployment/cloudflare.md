@@ -24,9 +24,8 @@ Cloudflare Worker (V8 isolate) + Static Assets
   generates the entrypoint and assets wiring at build time (optional
   config since adapter v13). Project-specific settings only:
   `nodejs_compat`, observability, compatibility date.
-- Image service is `passthrough` (no content images yet). Switch to the
-  default `cloudflare-binding` when real images arrive - the binding is
-  auto-provisioned on deploy.
+- Image service is `compile` (see `astro.config.mjs`): article images are
+  optimized at build time, so workerd needs no image binding at runtime.
 
 ## Build & deploy
 

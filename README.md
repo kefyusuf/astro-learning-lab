@@ -26,12 +26,12 @@ Astro renders components to HTML at build time or on the server. The site
 ships **zero client JavaScript by default**; interactivity is added only
 through small, lazily-hydrated islands, and dynamic server fragments use
 server islands. Rendering is decided **per route**. See
-[Architecture Overview](src/content/docs/docs/architecture/overview.md).
+[Architecture Overview](docs/architecture/overview.md).
 
 ## Project structure
 
 ```text/
-├── .github/workflows/     # ci.yml (verify + docker), deploy.yml (Workers)
+├── .github/workflows/     # ci.yml (verify + lighthouse + docker), deploy.yml (Workers, CI-gated)
 ├── docs/
 │   ├── adr/               # architecture decision records (001-004)
 │   ├── architecture/      # overview, security review, production review
@@ -88,7 +88,8 @@ Docker and Cloudflare are both kept working.
 
 - **E2E** (Playwright): behavior-level specs on **Chromium, Firefox and WebKit** against the production preview - including a JavaScript-disabled progressive-enhancement test and axe-core accessibility scans (zero violations)
 - **Lighthouse CI**: performance ≥ 0.9, a11y ≥ 0.95, best-practices ≥ 0.9, seo ≥ 0.9 category gates
-- **Renovate** keeps dependencies fresh; Astro majors are reviewed manually on purpose
+- **Renovate** keeps npm dependencies fresh (Astro majors reviewed manually on purpose);
+  **Dependabot** watches GitHub Actions pins only (`.github/dependabot.yml`)
 
 ## Deployment
 
@@ -101,9 +102,9 @@ pnpm exec wrangler dev                            # local Workers runtime (no ac
 ```
 
 - **Cloudflare Workers + Static Assets** is the primary production target:
-  [Cloudflare deployment guide](src/content/docs/docs/deployment/cloudflare.md) covers
+  [Cloudflare deployment guide](docs/deployment/cloudflare.md) covers
   build, secrets, routing, caching, logs and rollback. Deploys are
-  automated by `.github/workflows/deploy.yml` after CI passes.
+  automated by `.github/workflows/deploy.yml`, which runs only for the exact main revision that passed CI (see [Release & rollback](docs/deployment/release.md))
 - **Docker / Node** provides reproducible CI validation and alternate
   hosting.
 

@@ -34,7 +34,12 @@
 5. **The only expensive JS is quarantined** on `/articles`, hydrated
    with `client:idle`, and its cost is recorded in the island registry.
 
-## Budgets (enforced by tests)
+## Budgets (review targets; Lighthouse gate enforced in CI)
+
+> The vitest-era build-output budget tests were removed in the
+> simplification pass. The numbers below remain review targets; the
+> budgets actually enforced in CI today are the Lighthouse CI gates
+> in `.lighthouserc.json` (categories + total-byte-weight).
 
 - Total external JS < 210 KB uncompressed (188.5 island + 15.9 ClientRouter)
 - Framework JS only on `/articles` routes
